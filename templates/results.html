@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results for {{ query }} | Necessary Nibbles</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Results for "{{ query }}"</h1>
+
+    {% if results %}
+      {% for product in results %}
+        <div class="card">
+          <h2>{{ product.name }}</h2>
+          <p><strong>Ingredients:</strong> {{ product.ingredients }}</p>
+
+          {% if product.allergens %}
+            <p><strong>Allergens Detected:</strong></p>
+            <ul>
+              {% for allergen, triggers in product.allergens.items() %}
+                <li>{{ allergen | capitalize }} → {{ ", ".join(triggers) }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No allergens detected 🎉</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No matching products found.</p>
+    {% endif %}
+
+    <a href="/">← Back to Search</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scan Barcode | Necessary Nibbles</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://unpkg.com/@ericblade/quagga2@1.2.6/dist/quagga.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Scan a Barcode</h1>
+    <p>Point your camera at the barcode below. It will auto-submit when detected.</p>
+
+    <div id="scanner" style="width: 100%; max-width: 600px; height: 300px; border: 2px solid #ccc; margin: 1rem auto;"></div>
+
+    <form id="barcodeForm" action="/search" method="get">
+      <input type="text" name="q" id="barcodeInput" placeholder="Barcode..." readonly>
+    </form>
+
+    <a href="/">← Back to Search</a>
+  </div>
+
+  <script>
+    Quagga.init({
+      inputStream: {
+        name: "Live",
+        type: "LiveStream",
+        target: document.querySelector('#scanner'),
+        constraints: {
+          facingMode: "environment"
+        },
+      },
+      decoder: {
+        readers: ["ean_reader", "upc_reader", "code_128_reader"]
+      },
+    }, function (err) {
+      if (err) {
+        console.error(err);
+        alert("Error initializing barcode scanner");
+        return;
+      }
+      Quagga.start();
+    });
+
+    Quagga.onDetected(function (result) {
+      const code = result.codeResult.code;
+      document.getElementById('barcodeInput').value = code;
+      document.getElementById('barcodeForm').submit();
+      Quagga.stop();
+    });
+  </script>
+</body>
+</html>

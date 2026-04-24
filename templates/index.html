@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Necessary Nibbles</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Banner -->
+    <div class="banner">
+      <img
+        class="banner-img"
+        src="/static/images/banner.jpeg"
+        alt="Necessary Nibbles"
+      >
+    </div>
+
+    <h1>Welcome to Necessary Nibbles</h1>
+    <p>Scan, search, and protect your plate.</p>
+
+    <form action="/search" method="get">
+      <input
+        type="text"
+        name="q"
+        placeholder="Enter product name..."
+        required
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <a href="/scan">📷 Scan a Barcode Instead</a>
+
+  </div>
+
+  <!-- Footer disclaimer -->
+  <footer class="footer-disclaimer">
+    <p>
+      This allergen scanning tool is provided for informational purposes only.
+      While every effort is made to ensure accuracy, ingredient data may be
+      incomplete, outdated, or subject to change.
+      Always verify product information directly with manufacturers and
+      consult healthcare professionals when managing severe or life-threatening allergies.
+    </p>
+  </footer>
+
+</body>
+</html>
